@@ -1,0 +1,37 @@
+$kind: http-request
+description: ""
+url: "{{baseUrl}}/v1/users/:id"
+method: DELETE
+headers:
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "{{id}}"
+    description: ""
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: text
+  content: ""
+scripts:
+  - type: afterResponse
+    code: |-
+      // Parse the response body
+      const response = pm.response.json();
+
+      // Save the user id to the collection variable
+      pm.collectionVariables.set("id", response.id);
+    language: text/javascript
+settings: {}
+examples: ./.resources/Delete a user.resources/examples
+order: 3000
